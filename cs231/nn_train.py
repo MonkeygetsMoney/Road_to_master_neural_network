@@ -88,3 +88,72 @@ plt.scatter(X[:, 0], X[:, 1], c=y, s=40, cmap=plt.cm.Spectral)
 plt.xlim(xx.min(), xx.max())
 plt.ylim(yy.min(), yy.max())
 plt.show()
+
+
+# create 2 layer neural network with hidden layer
+h = 100 # size of the hidden layer 
+        # can be any size, we can experiment with this
+W = 0.01 * np.random.randn(D,h)
+b = np.zeros((1,h))
+W2 = 0.01*np.random.randn(h, K) # take parameter as dimension
+                                # weight from each h to each K class
+b2 = np.zeros((1,K)) # bias for each node
+
+for i in range(10000):
+
+    hidden_layer = np.maximum(0, np.dot(X, W) + b) # ReLU activation, either 0 or the score
+    scores = np.dot(hidden_layer, W2)
+
+    # compute the probabilities
+    exp_scores = np.exp(scores)
+    probs = exp_scores / np.sum(exp_scores, axis=1, keepdims=True)
+
+    # compute the loss
+    normalized = -np.log(probs[range(num_examples), y])
+    data_loss = np.sum(normalized) / num_examples
+    reg_loss = 0.5*reg*np.sum(W*W) + 0.5*reg*np.sum(W2*W2)
+    loss = data_loss + reg_loss
+    if i % 1000 == 0:
+        print('iteration %d: loss %f' % (i, loss))
+
+    # compute gradient
+    dscores = probs
+    dscores[range(num_examples), y] -= 1
+    dscores /= num_examples
+
+    # backprop
+    dW2 = np.dot(hidden_layer.T, dscores)
+    db2 = np.sum(dscores, axis=0, keepdims=True)
+
+    dhidden = np.dot(dscores, W2.T)
+    # for any the not activate through ReLU, the backprop also 0
+    dhidden[hidden_layer <= 0] = 0
+
+    dW = np.dot(X.T, dhidden)
+    db = np.sum(dhidden, axis = 0, keepdims=True)
+
+    dW2 += reg * W2
+    dW += reg * W
+
+    # parameter update
+    W += -step_size * dW
+    b += -step_size * db
+    W2 += -step_size * dW2
+    b2 += -step_size * db2
+
+
+# plot the resulting classifier
+h = 0.02
+x_min, x_max = X[:, 0].min() - 1, X[:, 0].max() + 1
+y_min, y_max = X[:, 1].min() - 1, X[:, 1].max() + 1
+xx, yy = np.meshgrid(np.arange(x_min, x_max, h),
+                     np.arange(y_min, y_max, h))
+Z = np.dot(np.maximum(0, np.dot(np.c_[xx.ravel(), yy.ravel()], W) + b), W2) + b2
+Z = np.argmax(Z, axis=1)
+Z = Z.reshape(xx.shape)
+fig = plt.figure()
+plt.contourf(xx, yy, Z, cmap=plt.cm.Spectral, alpha=0.8)
+plt.scatter(X[:, 0], X[:, 1], c=y, s=40, cmap=plt.cm.Spectral)
+plt.xlim(xx.min(), xx.max())
+plt.ylim(yy.min(), yy.max())
+plt.show()
