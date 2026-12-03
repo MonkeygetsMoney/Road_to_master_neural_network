@@ -93,7 +93,7 @@ plt.show()
 # create 2 layer neural network with hidden layer
 h = 100 # size of the hidden layer 
         # can be any size, we can experiment with this
-W = 0.01 * np.random.randn(D,h)
+W = 0.01 * np.random.randn(D,h) # D is the input to the hidden layer
 b = np.zeros((1,h))
 W2 = 0.01*np.random.randn(h, K) # take parameter as dimension
                                 # weight from each h to each K class
