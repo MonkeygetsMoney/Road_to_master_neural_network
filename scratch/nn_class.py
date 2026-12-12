@@ -1,6 +1,7 @@
 import numpy as np
 
 # construct a simple neural network from scratch (practice purposes)
+# create base layer
 class Layer:
     def __int__(self):
         self.input = None
@@ -14,7 +15,6 @@ class Layer:
         # updatae parameters and return input gradient
         pass
 
-# create base layer
 class Dense(Layer):
     # inherited instances from the Layer class
     def __init__(self, input_size, output_size):
@@ -23,11 +23,17 @@ class Dense(Layer):
         self.bias = np.random.randn(output_size, 1)
 
     def forward(self, input):
+        print(input.shape)
         self.input = input
         return np.dot(self.weights, self.input) + self.bias
 
     def backward(self, output_gradient, learning_rate):
         weights_gradient = np.dot(output_gradient, self.input.T)
+
+        # sum up into one vector
+        # bias_gradient = np.sum(output_gradient, axis=1, keepdims=True)
+        # print(bias_gradient.shape)
+
         self.weights -= learning_rate * weights_gradient
         self.bias -= learning_rate * output_gradient
         return np.dot(self.weights.T, output_gradient)
@@ -56,3 +62,4 @@ def mse(y_true, y_pred):
 
 def mse_prime(y_true, y_pred):
     return 2 * (y_pred - y_true) / np.size(y_true)
+
