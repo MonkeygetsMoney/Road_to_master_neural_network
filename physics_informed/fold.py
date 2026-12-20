@@ -1,6 +1,7 @@
 import torch
 from torch.utils.data import Dataset, DataLoader
 from torchvision import transforms, datasets, models
+import matplotlib.pyplot as plt
 
 # way to transform the image for training
 # resize to 224x224
