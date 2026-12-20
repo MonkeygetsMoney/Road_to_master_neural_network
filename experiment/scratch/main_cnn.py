@@ -2,8 +2,8 @@ import numpy as np
 from keras.datasets import mnist
 from keras.utils import to_categorical
 
-from nn_class import Dense
-from trial2_cnn import *
+from experiment.scratch.nn_class import Dense
+from experiment.scratch.trial2_cnn import *
 
 # process tha data
 def preprocess_data(x, y, limit):

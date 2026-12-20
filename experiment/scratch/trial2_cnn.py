@@ -1,4 +1,4 @@
-from nn_class import Layer, Activation
+from experiment.scratch.nn_class import Layer, Activation
 import numpy as np
 from scipy import signal
 

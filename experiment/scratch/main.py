@@ -1,4 +1,4 @@
-from nn_class import *
+from experiment.scratch.nn_class import *
 
 X = np.reshape([[0,0], [0,1], [1,0], [1,1]], (4, 2, 1))
 Y = np.reshape([[0], [1], [1], [0]], (4, 1, 1))

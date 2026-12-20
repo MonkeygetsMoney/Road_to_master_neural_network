@@ -111,7 +111,7 @@ def test_loop(dataloader, model, loss_fn):
     with torch.no_grad():
         for X, y in dataloader:
             pred = model(X)
-            test_loop += loss_fn(pred, y).item() # how much loss from the prediction
+            test_loss += loss_fn(pred, y).item() # how much loss from the prediction
             correct += (pred.argmax(1) == y).type(torch.float).sum().item()
 
     test_loss /= num_batches
